@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Das SDK fragt den LinkHopp-Server. Flutter setzt diese Berechtigung nur
+         in Debug-Bauten selbst; ohne sie scheitert die Abfrage im Release. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+</manifest>
