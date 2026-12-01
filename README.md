@@ -20,34 +20,25 @@ LinkHopp is a service for business customers. Prices are on
 
 - On Android the SDK reads the **Play Install Referrer**. Tested once on
   15 Nov 2026 with an install from the internal test track in a Play Store
-  emulator (Android 15): the link arrived on first launch.
+  emulator: the link arrived on first launch.
 - On iOS the app takes the link from the clipboard after the user has tapped a
-  button on the interstitial page. Tested once on an iPhone on 15 Nov 2026;
-  one of two iPhone runs found no token, the cause is still open (details
-  under "Known limits").
+  button on the interstitial page. Tested on an iPhone on 15 Nov 2026 in two
+  runs: in the first the app found no token (the cause is still open), in the
+  second the link arrived (details under "Known limits").
 - Links open your app only after you have entered your app data and your
   project address (`<subdomain>.linkhopp.com`) in the dashboard under
-  **App verbinden** (see section 3; the dashboard label is German).
+  **Connect app** (German dashboard: *App verbinden*; see section 3).
 
 Everything else is listed under "Known limits".
 
 ## 1. Install
 
-These instructions describe version **1.1.0**. Once that version is available
-on [pub.dev](https://pub.dev/packages/linkhopp), install it with:
+These instructions describe version **1.1.0**. Install it from
+[pub.dev](https://pub.dev/packages/linkhopp) with:
 
 ```yaml
 dependencies:
   linkhopp: ^1.1.0
-```
-
-For an unpublished release candidate, point your app to the supplied local SDK
-instead:
-
-```yaml
-dependencies:
-  linkhopp:
-    path: /path/to/linkhopp-sdk
 ```
 
 Use the project's app key from the dashboard. Keep the management key on your
@@ -142,7 +133,7 @@ Every LinkHopp project has its own address
 `https://<subdomain>.linkhopp.com/<code>`. Replace `<subdomain>` below with
 your project's address.
 
-### Step 1: enter your app in the dashboard under "App verbinden"
+### Step 1: enter your app in the dashboard under "Connect app"
 
 - your project address (`<subdomain>`)
 - iOS: Team ID and Bundle ID
@@ -157,6 +148,12 @@ project:
 
 Without these entries, links open in the browser instead of the app. Deferred
 deep links on Android (section 2) do not depend on them.
+
+Projects on the Starter plan or higher can also connect a custom domain of
+their own (in the dashboard under **Settings**: 1 domain on Starter, 3 on Pro,
+10 on Business). The verification files are then served on that domain as
+well, and your app has to know that domain too. **Opening the app through a
+custom domain has not yet been checked on a device.**
 
 ### Step 2: Android (App Links)
 
@@ -226,9 +223,11 @@ caller without invoking the listener.
 
 ## Known limits
 
-- **Scope of the device test (15 Nov 2026).** One run each: Android in a Play
-  Store emulator with an install from the internal test track, iOS on an
-  iPhone with the app installed by cable (not from the App Store). Covered:
+- **Scope of the device test (15 Nov 2026).** Android: one run in a Play
+  Store emulator with an install from the internal test track. iOS: two runs
+  on an iPhone with the app installed by cable (not from the App Store); the
+  first found no token, the second matched. The run used probe build 1.0.1 (2)
+  of the test app and predates the direct-link resolver. Covered:
   deferred link and opening the installed app directly. SDK unit tests cover
   the new resolver with mocked channels and HTTP. Device verification for
   the new resolver and installation from the App Store are pending.
@@ -242,7 +241,9 @@ caller without invoking the listener.
   notifications for the same URL within two seconds of delivery. A later user
   tap on a warm app can deliver the same link again.
 - **Universal Links / App Links** work only after the entry under
-  "App verbinden" in the dashboard (section 3) and only through your
-  project's `<subdomain>.linkhopp.com` address.
+  "Connect app" in the dashboard (section 3) and, so far, only through your
+  project's `<subdomain>.linkhopp.com` address. A custom domain (Starter plan
+  or higher) is possible, but opening the app through it has not yet been
+  checked on a device.
 - **Token lifetime**: the server keeps it for 24 hours. Anyone who installs
   the app later gets `noMatch`.
